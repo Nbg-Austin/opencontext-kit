@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+context-pack.md
+context-pack.json
+.DS_Store
