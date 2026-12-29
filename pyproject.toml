@@ -8,7 +8,6 @@ version = "0.1.0"
 description = "Privacy-first context packs for AI coding agents"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
 authors = [{name = "Nbg-Austin"}]
 keywords = ["ai", "agents", "context", "privacy", "codebase", "llm"]
 
