@@ -74,5 +74,5 @@ OpenContext Kit is deliberately conservative.
 
 ## License
 
-MIT
+No license has been selected yet. Choose a license before accepting external contributions.
 
