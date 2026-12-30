@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>新闻雷达 · News Atlas</title>
+<title>新闻雷达 · 资讯总览</title>
 <meta name="description" content="将国内外新闻与 X 实时趋势收拢到一张可筛选的新闻雷达。" />
 <style>
 :root{--bg:#090c12;--panel:#111722;--panel2:#151c28;--line:#263143;--text:#f4f7fb;--muted:#8e9aaa;--dim:#5e6a7b;--cyan:#60e9df;--blue:#79a7ff;--orange:#ffb86b;--red:#ff6e79;--green:#5be29a;--shadow:0 20px 60px rgba(0,0,0,.28)}
@@ -15,51 +15,51 @@ a{color:inherit;text-decoration:none}.shell{width:min(1460px,calc(100% - 44px));
 <body>
 <div class="shell">
   <header class="topbar">
-    <div class="brand"><div class="mark">⌁</div><div><h1>新闻雷达 <span style="color:var(--cyan)">/</span> NEWS ATLAS</h1><p>把世界的不同回声，放在同一张时间线上</p></div></div>
+    <div class="brand"><div class="mark">⌁</div><div><h1>新闻雷达 <span style="color:var(--cyan)">/</span> 资讯总览</h1><p>把世界的不同回声，放在同一张时间线上</p></div></div>
     <div class="actions"><span class="clock" id="clock">--:--:--</span><button class="btn ghost" id="sourcesBtn">信息源说明</button><button class="btn primary" id="refreshBtn">↻ 刷新</button></div>
   </header>
   <main class="layout">
     <section>
       <div class="panel hero" id="hero">
-        <div class="eyebrow"><i class="live-dot"></i> LIVE BRIEFING <span id="heroTime">刚刚</span></div>
+        <div class="eyebrow"><i class="live-dot"></i> 实时简报 <span id="heroTime">刚刚</span></div>
         <h2 id="heroTitle">正在把今日的重要消息收拢到一起</h2>
         <p id="heroDesc">这里汇合公开新闻源和 X 的实时趋势入口。每条内容都保留原始来源，点击即可回到原文或原平台。</p>
-        <div class="hero-footer"><span class="badge" id="heroSource">NEWS ATLAS</span><span id="heroMeta">等待刷新</span><a class="hero-link" id="heroLink" href="#" target="_blank" rel="noreferrer">打开原文 ↗</a></div>
+        <div class="hero-footer"><span class="badge" id="heroSource">新闻雷达</span><span id="heroMeta">等待刷新</span><a class="hero-link" id="heroLink" href="#" target="_blank" rel="noreferrer">打开原文 ↗</a></div>
       </div>
       <div class="searchbar"><label class="search"><span>⌕</span><input id="search" placeholder="搜索标题、来源、关键词……" autocomplete="off" /></label><select class="select" id="range"><option value="all">全部时间</option><option value="today">24 小时</option><option value="week">7 天</option></select></div>
       <nav class="source-rail" id="sourceRail"></nav>
       <div class="toolbar"><div class="toolbar-left"><span id="resultCount">0 条消息</span><label class="check"><input type="checkbox" id="onlyImportant" /> 只看重要</label></div><span id="updateLabel">尚未同步</span></div>
       <div class="feed" id="feed"></div>
-      <footer class="foot"><span>聚合摘要仅用于导航，事实判断请回到原始报道。</span><span>本地页面 · 无账号上传</span></footer>
+      <footer class="foot"><span>聚合摘要仅用于导航，事实判断请回到原始报道。</span><span>本地页面 · 不上传文件</span></footer>
     </section>
     <aside class="side">
-      <section class="panel side-panel"><div class="side-head"><h3>全球脉搏</h3><span>按热度分布</span></div><div class="pulse-list"><div class="pulse"><span class="name">国际局势</span><span class="bar"><i style="width:86%"></i></span><b>86</b></div><div class="pulse"><span class="name">科技与 AI</span><span class="bar"><i style="width:74%"></i></span><b>74</b></div><div class="pulse"><span class="name">商业市场</span><span class="bar"><i style="width:61%"></i></span><b>61</b></div><div class="pulse"><span class="name">社会民生</span><span class="bar"><i style="width:52%"></i></span><b>52</b></div><div class="pulse"><span class="name">文化与生活</span><span class="bar"><i style="width:38%"></i></span><b>38</b></div></div></section>
+      <section class="panel side-panel"><div class="side-head"><h3>全球脉搏</h3><span>按热度分布</span></div><div class="pulse-list"><div class="pulse"><span class="name">国际局势</span><span class="bar"><i style="width:86%"></i></span><b>86</b></div><div class="pulse"><span class="name">科技与人工智能</span><span class="bar"><i style="width:74%"></i></span><b>74</b></div><div class="pulse"><span class="name">商业市场</span><span class="bar"><i style="width:61%"></i></span><b>61</b></div><div class="pulse"><span class="name">社会民生</span><span class="bar"><i style="width:52%"></i></span><b>52</b></div><div class="pulse"><span class="name">文化与生活</span><span class="bar"><i style="width:38%"></i></span><b>38</b></div></div></section>
       <section class="panel side-panel"><div class="side-head"><h3>信息源状态</h3><span id="sourceCount">8 个源</span></div><div class="source-list" id="sourceList"></div></section>
       <section class="panel side-panel"><div class="side-head"><h3>今日关键词</h3><span>点击筛选</span></div><div class="topic-list" id="topics"><button class="topic">人工智能</button><button class="topic">全球市场</button><button class="topic">气候与能源</button><button class="topic">中国观察</button><button class="topic">科技政策</button><button class="topic">文化现场</button></div></section>
-      <section class="panel side-panel"><div class="side-head"><h3>阅读提示</h3><span>News Atlas</span></div><p class="note">不同平台的发布时间、编辑规范和推荐机制并不相同。把它当作导航仪，先看多源线索，再打开原文核对。</p></section>
+      <section class="panel side-panel"><div class="side-head"><h3>阅读提示</h3><span>资讯总览</span></div><p class="note">不同平台的发布时间、编辑规范和推荐机制并不相同。把它当作导航仪，先看多源线索，再打开原文核对。</p></section>
     </aside>
   </main>
 </div>
 <div class="toast" id="toast"></div>
-<div class="modal-back" id="modalBack"><div class="modal"><h3>信息源说明</h3><p>新闻雷达优先读取公开 RSS。路透社和 X 没有适合所有访客的匿名公共时间线，因此这里提供官方主页与搜索入口，并用公开聚合结果补充标题。没有任何账号、Cookies 或项目文件会被上传。</p><p>默认来源包括人民日报 / 人民网、凤凰网、Reuters、X、BBC、AP、新华社和 Google News 的跨源检索。</p><code>浏览器本地运行 · 新闻原文由各平台负责</code><div class="modal-actions"><button class="btn" id="closeModal">知道了</button></div></div></div>
+<div class="modal-back" id="modalBack"><div class="modal"><h3>信息源说明</h3><p>新闻雷达优先读取公开 RSS。路透社和 X 没有适合所有访客的匿名公共时间线，因此这里提供官方主页与搜索入口，并用公开聚合结果补充标题。没有任何账号、Cookies 或项目文件会被上传。</p><p>默认来源包括人民日报 / 人民网、凤凰网、路透社、X、英国广播公司、美联社、新华社和公开检索结果。</p><code>浏览器本地运行 · 新闻原文由各平台负责</code><div class="modal-actions"><button class="btn" id="closeModal">知道了</button></div></div></div>
 <script>
 const SOURCES=[
  {id:'all',label:'全部',mark:'ALL'},
  {id:'people',label:'人民日报',mark:'人',tone:'cn',home:'https://www.people.com.cn/',feed:'https://www.people.com.cn/rss/ywkx.xml'},
  {id:'ifeng',label:'凤凰网',mark:'凤',tone:'cn',home:'https://news.ifeng.com/',feed:'https://news.google.com/rss/search?q=site%3Anews.ifeng.com&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'},
- {id:'reuters',label:'Reuters',mark:'R',home:'https://www.reuters.com/',feed:'https://news.google.com/rss/search?q=site%3Areuters.com&hl=en-US&gl=US&ceid=US%3Aen'},
+ {id:'reuters',label:'路透社',mark:'R',home:'https://www.reuters.com/',feed:'https://news.google.com/rss/search?q=site%3Areuters.com&hl=en-US&gl=US&ceid=US%3Aen'},
  {id:'x',label:'X 实时',mark:'𝕏',tone:'social',home:'https://x.com/explore',feed:'https://news.google.com/rss/search?q=site%3Ax.com%20breaking%20news&hl=en-US&gl=US&ceid=US%3Aen'},
- {id:'bbc',label:'BBC',mark:'B',home:'https://www.bbc.com/news',feed:'https://feeds.bbci.co.uk/news/world/rss.xml'},
- {id:'ap',label:'AP',mark:'AP',home:'https://apnews.com/',feed:'https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen'},
+ {id:'bbc',label:'英国广播公司',mark:'B',home:'https://www.bbc.com/news',feed:'https://feeds.bbci.co.uk/news/world/rss.xml'},
+ {id:'ap',label:'美联社',mark:'AP',home:'https://apnews.com/',feed:'https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen'},
  {id:'xinhua',label:'新华社',mark:'新',tone:'cn',home:'https://www.news.cn/',feed:'https://news.google.com/rss/search?q=site%3Anews.cn&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'}
 ];
 const SEED=[
- {source:'reuters',title:'Reuters · World news and market updates',desc:'从国际局势、商业市场到科技政策的滚动报道，点击进入 Reuters 原文和专题页。',url:'https://www.reuters.com/world/',publishedAt:Date.now()-4*60000,important:true,tag:'国际'},
+ {source:'reuters',title:'路透社 · 国际与市场滚动报道',desc:'从国际局势、商业市场到科技政策的滚动报道，点击进入路透社原文和专题页。',url:'https://www.reuters.com/world/',publishedAt:Date.now()-4*60000,important:true,tag:'国际'},
  {source:'people',title:'人民日报 · 今日要闻',desc:'国内时政、社会民生与国际观察的公开新闻入口，保留人民网原始链接。',url:'https://www.people.com.cn/',publishedAt:Date.now()-13*60000,important:true,tag:'中国'},
  {source:'x',title:'X Explore · 此刻正在发生什么',desc:'打开 X 的 Explore 页面，查看 Trending、News 和 Latest 视图。社交平台内容需要回到 X 本身核对上下文。',url:'https://x.com/explore',publishedAt:Date.now()-21*60000,important:true,tag:'实时'},
  {source:'ifeng',title:'凤凰资讯 · 与世界同行',desc:'凤凰网资讯频道的综合新闻入口，覆盖国内、国际、社会与评论。',url:'https://news.ifeng.com/',publishedAt:Date.now()-34*60000,important:false,tag:'中国'},
- {source:'bbc',title:'BBC News · World',desc:'国际新闻与深度报道公开 RSS 入口。',url:'https://www.bbc.com/news/world',publishedAt:Date.now()-48*60000,important:false,tag:'世界'},
- {source:'ap',title:'AP News · Latest headlines',desc:'美联社最新新闻入口，适合与其他来源交叉阅读。',url:'https://apnews.com/',publishedAt:Date.now()-62*60000,important:false,tag:'世界'},
+ {source:'bbc',title:'英国广播公司 · 国际新闻',desc:'英国广播公司的国际新闻与深度报道入口。',url:'https://www.bbc.com/news/world',publishedAt:Date.now()-48*60000,important:false,tag:'世界'},
+ {source:'ap',title:'美联社 · 最新头条',desc:'美联社的最新新闻入口，适合与其他来源交叉阅读。',url:'https://apnews.com/',publishedAt:Date.now()-62*60000,important:false,tag:'世界'},
  {source:'xinhua',title:'新华社 · 全球新闻与中国观察',desc:'新华社公开新闻入口，覆盖国内、国际、财经与科技。',url:'https://www.news.cn/',publishedAt:Date.now()-79*60000,important:false,tag:'中国'}
 ];
 let stories=[...SEED],active='all',lastUpdated=null,loading=false;
@@ -87,7 +87,7 @@ function cleanText(v){const d=document.createElement('div');d.innerHTML=v||'';re
 function parseDate(v){const n=Date.parse(v);return Number.isFinite(n)?n:Date.now()}
 async function fetchFeed(s){
  const rss=`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(s.feed)}`;
- try{const r=await fetch(rss,{cache:'no-store'});if(!r.ok)throw Error('rss2json');const j=await r.json();if(!Array.isArray(j.items))throw Error('items');sourceStates[s.id]=j.items.length?'已同步':'入口可用';return j.items.slice(0,10).map(i=>({source:s.id,title:cleanText(i.title),desc:cleanText(i.description||i.content||''),url:i.link||s.home,publishedAt:parseDate(i.pubDate),important:false,tag:s.id==='people'||s.id==='ifeng'||s.id==='xinhua'?'中国':'国际'}))}catch(e){sourceStates[s.id]=s.id==='x'?'搜索入口':'稍后重试';return[]}
+ try{const r=await fetch(rss,{cache:'no-store'});if(!r.ok)throw Error('rss2json');const j=await r.json();if(!Array.isArray(j.items))throw Error('items');sourceStates[s.id]=j.items.length?'已同步':'入口可用';return j.items.slice(0,10).map(i=>({source:s.id,title:cleanText(i.title),desc:cleanText(i.description||i.content||''),url:i.link||s.home,publishedAt:parseDate(i.pubDate),important:false,tag:s.id==='people'||s.id==='ifeng'||s.id==='xinhua'?'中国':'国际'}))}catch(e){sourceStates[s.id]=s.id==='x'?'搜索入口':(s.id==='ifeng'||s.id==='reuters'||s.id==='ap'||s.id==='xinhua'?'官方入口':'稍后重试');return[]}
 }
 async function refresh(){if(loading)return;loading=true;$('#refreshBtn').textContent='↻ 同步中';const result=await Promise.all(SOURCES.filter(s=>s.id!=='all').map(fetchFeed));const live=result.flat().filter(x=>x.title);if(live.length){const seen=new Set();stories=[...live,...SEED].filter(x=>{const k=(x.title||'').toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}lastUpdated=Date.now();$('#updateLabel').textContent=`已同步 ${new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit'}).format(new Date())}`;loading=false;$('#refreshBtn').textContent='↻ 刷新';renderSources();renderFeed();notify(live.length?`已更新 ${live.length} 条公开消息`:'公开源暂时不可用，已保留入口与本地示例');}
 function tick(){const d=new Date();$('#clock').textContent=new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d)}
